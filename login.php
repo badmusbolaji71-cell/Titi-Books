@@ -2,11 +2,14 @@
 // include("user_sign_uo.php");
 session_start();
 $email = $password = "";
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "titi books";
-$connection = new mysqli($servername,$username,$password , $dbname);
+$servername = getenv("DB_HOST");
+$username = getenv("USERNAME");
+$password = getenv("PASSWORD");
+$dbname = getenv("DATABASE");
+$port = getenv("PORT");
+
+$connection = new mysqli($servername,$username,$password , $dbname,$port);
+ mysqli($servername,$username,$password , $dbname);
 if(isset($_POST["submit"])){
     $email = $_POST["email"];
     $password = $_POST["password"];
