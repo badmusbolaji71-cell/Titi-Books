@@ -1,12 +1,13 @@
 
 <?php
 session_start();
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "titi books";
-$connection = new mysqli($servername,$username,$password , $dbname);
+$servername = getenv("DB_HOST");
+$username = getenv("USERNAME");
+$password = getenv("PASSWORD");
+$dbname = getenv("DATABASE");
+$port = getenv("port");
 
+$connection = new mysqli($servername,$username,$password , $dbname,$port);
 $title = $author = $img= $category = $price  = $fill = $quantity = $date =$nameerror = $picerror =$dateerror = $priceerror = $categoryerror = $authorerror=$quantityerror= $titleerror ="";
 if(isset($_POST["submit"])){
 $img = $_FILES['file']['name'];
