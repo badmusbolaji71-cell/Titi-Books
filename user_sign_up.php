@@ -1,12 +1,14 @@
 <?php
 session_start();
 $name = $email = $confirm_password = $password =$passworderror=$fillall=$confirm_error="";
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "titi books";
+$servername = getenv("DB_HOST");
+$username = getenv("USERNAME");
+$password = getenv("PASSWORD");
+$dbname = getenv("DATABASE");
+$port = getenv("PORT");
 
-$connection = new mysqli($servername,$username,$password , $dbname);
+$connection = new mysqli($servername,$username,$password , $dbname,$port);
+$servername,$username,$password , $dbname);
 
 if(isset($_POST["submit"])){
     $isvalid = true;
