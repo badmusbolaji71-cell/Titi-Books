@@ -1,10 +1,13 @@
 <?php
 session_start();
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "titi books";
-$connection = new mysqli($servername,$username,$password , $dbname);
+$servername = getenv("DB_HOST");
+$username = getenv("USERNAME");
+$password = getenv("PASSWORD");
+$dbname = getenv("DATABASE");
+$port = getenv("PORT");
+
+$connection = new mysqli($servername,$username,$password , $dbname,$port);
+
 
 ?>
 <!DOCTYPE html>
