@@ -5,7 +5,7 @@ $servername = getenv("DB_HOST");
 $username = getenv("USERNAME");
 $password = getenv("PASSWORD");
 $dbname = getenv("DATABASE");
-$port = getenv("port");
+$port = getenv("PORT");
 
 $connection = new mysqli($servername,$username,$password , $dbname,$port);
 $title = $author = $img= $category = $price  = $fill = $quantity = $date =$nameerror = $picerror =$dateerror = $priceerror = $categoryerror = $authorerror=$quantityerror= $titleerror ="";
