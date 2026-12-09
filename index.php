@@ -4,8 +4,7 @@ $servername = getenv("DB_HOST");
 $username = getenv("USERNAME");
 $password = getenv("PASSWORD");
 $dbname = getenv("DATABASE");
-$port = getenv("PORT");
-
+$port = getenv("PORT");
 $connection = new mysqli($servername,$username,$password , $dbname,$port);
 
 $countuser = mysqli_fetch_assoc(mysqli_query($connection,"SELECT COUNT(*) as total FROM user_sign_up"));
